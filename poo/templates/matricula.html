@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block titulo %}Fazer Matrícula - Sistema de Matrícula{% endblock %}
+
+{% block conteudo %}
+
+<div class="cabecalho-pagina">
+    <h1>📝 Realizar Matrícula</h1>
+    <p>Selecione o aluno e o curso para fazer a matrícula.</p>
+</div>
+
+<div class="caixa-formulario">
+    <form method="POST" action="{{ url_for('matricula') }}">
+
+        <div class="campo">
+            <label for="aluno_id">👤 Selecionar Aluno</label>
+            {% if alunos %}
+                <select id="aluno_id" name="aluno_id" required>
+                    <option value="">-- Escolha um aluno --</option>
+                    {% for aluno in alunos %}
+                        <!-- aluno[0]=id, aluno[1]=nome -->
+                        <option value="{{ aluno[0] }}">{{ aluno[1] }}</option>
+                    {% endfor %}
+                </select>
+            {% else %}
+                <div class="aviso-campo">
+                    ⚠️ Nenhum aluno cadastrado. <a href="{{ url_for('cadastrar_aluno') }}">Cadastre um aluno primeiro.</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="campo">
+            <label for="curso">📚 Selecionar Curso</label>
+            <select id="curso" name="curso" required>
+                <option value="">-- Escolha um curso --</option>
+                {% for curso in cursos %}
+                    <option value="{{ curso }}">{{ curso }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="info-matricula">
+            <p>📅 A data da matrícula será registrada automaticamente como hoje.</p>
+        </div>
+
+        <div class="grupo-botoes">
+            {% if alunos %}
+                <button type="submit" class="botao">✅ Confirmar Matrícula</button>
+            {% endif %}
+            <a href="{{ url_for('listar_matriculas') }}" class="botao botao-cancelar">❌ Cancelar</a>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

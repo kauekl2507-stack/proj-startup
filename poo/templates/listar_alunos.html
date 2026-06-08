@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block titulo %}Lista de Alunos - Sistema de Matrícula{% endblock %}
+
+{% block conteudo %}
+
+<div class="cabecalho-pagina">
+    <h1>👥 Alunos Cadastrados</h1>
+    <p>Todos os alunos registrados no sistema.</p>
+</div>
+
+<div class="barra-acoes">
+    <a href="{{ url_for('cadastrar_aluno') }}" class="botao">➕ Novo Aluno</a>
+    <span class="total-registros">Total: {{ alunos|length }} aluno(s)</span>
+</div>
+
+{% if alunos %}
+    <div class="tabela-container">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nome</th>
+                    <th>Idade</th>
+                    <th>Turma</th>
+                    <th>E-mail</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for aluno in alunos %}
+                <tr>
+                    <!-- aluno[0]=id, aluno[1]=nome, aluno[2]=idade, aluno[3]=turma, aluno[4]=email -->
+                    <td>{{ aluno[0] }}</td>
+                    <td><strong>{{ aluno[1] }}</strong></td>
+                    <td>{{ aluno[2] }} anos</td>
+                    <td><span class="badge">{{ aluno[3] }}</span></td>
+                    <td>{{ aluno[4] }}</td>
+                    <td class="coluna-acoes">
+                        <a href="{{ url_for('editar_aluno', id=aluno[0]) }}" class="botao-pequeno botao-editar">✏️ Editar</a>
+                        <a href="{{ url_for('excluir_aluno', id=aluno[0]) }}"
+                           class="botao-pequeno botao-excluir"
+                           onclick="return confirm('Tem certeza que quer excluir este aluno?')">
+                           🗑️ Excluir
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="aviso-vazio">
+        <p>😕 Nenhum aluno cadastrado ainda.</p>
+        <a href="{{ url_for('cadastrar_aluno') }}" class="botao">Cadastrar primeiro aluno</a>
+    </div>
+{% endif %}
+
+{% endblock %}

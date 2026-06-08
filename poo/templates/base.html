@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Sistema de Matrícula{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Menu lateral -->
+    <div class="menu-lateral">
+        <div class="logo-area">
+            <div class="icone-logo">🎓</div>
+            <h2>EduMatrícula</h2>
+            <p>Sistema Escolar</p>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('index') }}" class="menu-link {% if request.endpoint == 'index' %}ativo{% endif %}">
+                <span class="icone">🏠</span> Início
+            </a>
+            <a href="{{ url_for('listar_alunos') }}" class="menu-link {% if request.endpoint == 'listar_alunos' %}ativo{% endif %}">
+                <span class="icone">👥</span> Alunos
+            </a>
+            <a href="{{ url_for('cadastrar_aluno') }}" class="menu-link {% if request.endpoint == 'cadastrar_aluno' %}ativo{% endif %}">
+                <span class="icone">➕</span> Novo Aluno
+            </a>
+            <a href="{{ url_for('matricula') }}" class="menu-link {% if request.endpoint == 'matricula' %}ativo{% endif %}">
+                <span class="icone">📝</span> Fazer Matrícula
+            </a>
+            <a href="{{ url_for('listar_matriculas') }}" class="menu-link {% if request.endpoint == 'listar_matriculas' %}ativo{% endif %}">
+                <span class="icone">📋</span> Matrículas
+            </a>
+        </nav>
+
+        <div class="rodape-menu">
+            <p>Projeto Escolar 2024</p>
+        </div>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="conteudo-principal">
+
+        <!-- Mensagens flash -->
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+                {% for categoria, mensagem in mensagens %}
+                    <div class="alerta alerta-{{ categoria }}">
+                        {% if categoria == 'sucesso' %}✅{% else %}❌{% endif %}
+                        {{ mensagem }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Conteúdo de cada página -->
+        {% block conteudo %}{% endblock %}
+
+    </div>
+
+</body>
+</html>

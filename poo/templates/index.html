@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block titulo %}Início - Sistema de Matrícula{% endblock %}
+
+{% block conteudo %}
+
+<div class="cabecalho-pagina">
+    <h1>📊 Painel Principal</h1>
+    <p>Bem-vindo ao Sistema de Matrículas da escola!</p>
+</div>
+
+<!-- Cartões com os totais -->
+<div class="grade-cartoes">
+
+    <div class="cartao cartao-roxo">
+        <div class="cartao-icone">👥</div>
+        <div class="cartao-info">
+            <h3>Total de Alunos</h3>
+            <p class="numero-grande">{{ total_alunos }}</p>
+        </div>
+    </div>
+
+    <div class="cartao cartao-escuro">
+        <div class="cartao-icone">📝</div>
+        <div class="cartao-info">
+            <h3>Total de Matrículas</h3>
+            <p class="numero-grande">{{ total_matriculas }}</p>
+        </div>
+    </div>
+
+    <div class="cartao cartao-roxo-claro">
+        <div class="cartao-icone">📚</div>
+        <div class="cartao-info">
+            <h3>Cursos Disponíveis</h3>
+            <p class="numero-grande">10</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Últimos alunos cadastrados -->
+<div class="secao">
+    <h2>🕐 Últimos Alunos Cadastrados</h2>
+
+    {% if ultimos_alunos %}
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Nome do Aluno</th>
+                    <th>Turma</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for aluno in ultimos_alunos %}
+                <tr>
+                    <td>{{ aluno[0] }}</td>
+                    <td><span class="badge">{{ aluno[1] }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="aviso-vazio">
+            <p>😕 Nenhum aluno cadastrado ainda.</p>
+            <a href="{{ url_for('cadastrar_aluno') }}" class="botao">Cadastrar primeiro aluno</a>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Atalhos rápidos -->
+<div class="secao">
+    <h2>⚡ Ações Rápidas</h2>
+    <div class="grade-botoes">
+        <a href="{{ url_for('cadastrar_aluno') }}" class="botao-grande">
+            ➕ Cadastrar Aluno
+        </a>
+        <a href="{{ url_for('matricula') }}" class="botao-grande botao-secundario">
+            📝 Nova Matrícula
+        </a>
+        <a href="{{ url_for('listar_alunos') }}" class="botao-grande botao-terciario">
+            👥 Ver Todos os Alunos
+        </a>
+    </div>
+</div>
+
+{% endblock %}
